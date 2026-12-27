@@ -1,0 +1,231 @@
+{
+ "reconciliation": {
+  "columns": [
+   "discipline",
+   "counties_with_presence",
+   "counties_geographic",
+   "counties_full_county_verified",
+   "counties_in_multi_county_geo",
+   "in_acs_universe",
+   "excluded_not_in_acs",
+   "flag_vs_join_disagreements"
+  ],
+  "rows": [
+   [
+    "dental health",
+    2787,
+    550,
+    491,
+    122,
+    2722,
+    65,
+    0
+   ],
+   [
+    "mental health",
+    3112,
+    1803,
+    1728,
+    1204,
+    3047,
+    65,
+    0
+   ],
+   [
+    "primary care",
+    2962,
+    1057,
+    875,
+    182,
+    2898,
+    64,
+    0
+   ]
+  ]
+ },
+ "excluded_counties": {
+  "columns": [
+   "discipline",
+   "state_fips_prefix",
+   "state_abbr",
+   "excluded_counties"
+  ],
+  "rows": [
+   [
+    "dental health",
+    "60",
+    "AS",
+    5
+   ],
+   [
+    "dental health",
+    "64",
+    "FM",
+    4
+   ],
+   [
+    "dental health",
+    "66",
+    "GU",
+    1
+   ],
+   [
+    "dental health",
+    "68",
+    "MH",
+    32
+   ],
+   [
+    "dental health",
+    "69",
+    "MP",
+    4
+   ],
+   [
+    "dental health",
+    "70",
+    "PW",
+    16
+   ],
+   [
+    "dental health",
+    "78",
+    "VI",
+    3
+   ],
+   [
+    "mental health",
+    "60",
+    "AS",
+    5
+   ],
+   [
+    "mental health",
+    "64",
+    "FM",
+    4
+   ],
+   [
+    "mental health",
+    "66",
+    "GU",
+    1
+   ],
+   [
+    "mental health",
+    "68",
+    "MH",
+    32
+   ],
+   [
+    "mental health",
+    "69",
+    "MP",
+    4
+   ],
+   [
+    "mental health",
+    "70",
+    "PW",
+    16
+   ],
+   [
+    "mental health",
+    "78",
+    "VI",
+    3
+   ],
+   [
+    "primary care",
+    "60",
+    "AS",
+    5
+   ],
+   [
+    "primary care",
+    "64",
+    "FM",
+    4
+   ],
+   [
+    "primary care",
+    "66",
+    "GU",
+    1
+   ],
+   [
+    "primary care",
+    "68",
+    "MH",
+    31
+   ],
+   [
+    "primary care",
+    "69",
+    "MP",
+    4
+   ],
+   [
+    "primary care",
+    "70",
+    "PW",
+    16
+   ],
+   [
+    "primary care",
+    "78",
+    "VI",
+    3
+   ]
+  ]
+ },
+ "poverty_by_presence_class": {
+  "columns": [
+   "presence_class",
+   "counties",
+   "population_of_counties",
+   "mean_county_poverty_pct",
+   "popweighted_poverty_pct",
+   "mean_county_uninsured_pct",
+   "counties_missing_poverty"
+  ],
+  "rows": [
+   [
+    "1. full-county geographic (verified)",
+    812,
+    18058241,
+    15.11,
+    14.11,
+    9.87,
+    0
+   ],
+   [
+    "2. partial/multi-county geographic",
+    182,
+    66924931,
+    12.17,
+    12.45,
+    7.87,
+    0
+   ],
+   [
+    "3. population/facility components only",
+    1904,
+    228583985,
+    15.38,
+    13.0,
+    8.98,
+    0
+   ],
+   [
+    "4. no designated component",
+    324,
+    24589651,
+    13.47,
+    10.19,
+    6.88,
+    0
+   ]
+  ]
+ }
+}

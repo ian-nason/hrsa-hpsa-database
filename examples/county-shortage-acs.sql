@@ -23,7 +23,7 @@
 
 INSTALL httpfs;
 LOAD httpfs;
-ATTACH '__HRSA_ATTACH_URL__' AS hpsa (READ_ONLY);
+ATTACH 'https://huggingface.co/datasets/Nason/hrsa-hpsa-database/resolve/924a12d469889bf4d7853e421f2d1591e49824e2/hrsa_hpsa.duckdb' AS hpsa (READ_ONLY);
 ATTACH 'https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/census_acs5.duckdb' AS acs (READ_ONLY);
 
 -- 1. Reconciliation: designated county presence vs the ACS county universe.

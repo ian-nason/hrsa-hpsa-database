@@ -1,0 +1,171 @@
+{
+  "attach_file": "hrsa_hpsa.duckdb",
+  "build": {
+    "built_at": "2026-12-27T05:10:45Z",
+    "command": "python build_database.py --workdir /home/inason/datapond-scratch/run-20261226b-fable/hrsa/work --downloads /home/inason/datapond-scratch/run-20261226b-fable/hrsa/downloads --acs-db /home/inason/datapond-scratch/run-20261226b-fable/hrsa/acs/census_acs5.duckdb",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "f0076163082579a64446f018a00d7d6a85fd39b0",
+    "git_remote": "git@github.com:ian-nason/hrsa-hpsa-database.git",
+    "tree_state": "clean"
+  },
+  "coverage": {
+    "data_date_range": "2026-12-26"
+  },
+  "dataset_id": "hrsa-hpsa",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 24129536,
+      "name": "hrsa_hpsa.duckdb",
+      "role": "database",
+      "sha256": "1d261a0c5f595174d44e4d1033b58e5855050ca485e266714cb292b6c78a033d"
+    },
+    {
+      "bytes": 26052,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "786d28cdc52cfab07e7d0cd373e4934312722855f669315c4f0a37a0c899ed1b"
+    }
+  ],
+  "hf_repo": "Nason/hrsa-hpsa-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/hrsa-hpsa-database/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261226b-fable/hrsa/work/hrsa_hpsa.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --dataset-id hrsa-hpsa --source-manifest evidence/sources-manifest.json --build-receipt /home/inason/datapond-scratch/run-20261226b-fable/hrsa/work/build-receipt.json --data-date-range 2026-12-26 --manifest-out evidence/release-manifest.json --rscript /home/inason/miniconda3/envs/datapond-r/bin/Rscript",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "f0076163082579a64446f018a00d7d6a85fd39b0",
+    "published_at": "2026-12-27T05:12:22Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 9,
+      "duckdb": "1.5.6",
+      "first_table": "attribute_conflicts",
+      "first_table_rows": 58
+    },
+    "r": {
+      "base_tables": 9,
+      "duckdb": "1.5.5",
+      "first_table": "attribute_conflicts",
+      "first_table_rows": 58,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/government-works",
+    "license_name": "us-government-works"
+  },
+  "schema": {
+    "table_rows": {
+      "attribute_conflicts": 58,
+      "components_dh": 47979,
+      "components_mh": 42689,
+      "components_pc": 81289,
+      "county_presence": 8861,
+      "designation": 43259,
+      "designation_types": 15,
+      "source_dictionary": 100,
+      "sources": 5
+    },
+    "tables": 9,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 224255,
+    "views": [
+      "components"
+    ]
+  },
+  "sources": {
+    "designation_manual": "https://programportal.hrsa.gov/docs/pco/Manual-for-Policies-and-Procedures.pdf",
+    "dictionary": {
+      "bytes": 27297,
+      "file": "HPSA_DATAMART_METADATA.XLSX",
+      "last_modified": "Sat, 26 Dec 2026 12:13:39 GMT",
+      "retrieved_utc": "Sat, 26 Dec 2026 19:44:44 GMT",
+      "sha256": "12f61d8bd4a0c332276c5c35eebfda608f1ada25126b716a3155382249972391",
+      "url": "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_DATAMART_METADATA.XLSX"
+    },
+    "files": {
+      "components_dh": {
+        "bytes": 29204178,
+        "data_columns": 64,
+        "discipline": "Dental Health",
+        "last_modified": "Sat, 26 Dec 2026 12:09:47 GMT",
+        "retrieved_utc": "Sat, 26 Dec 2026 19:44:40 GMT",
+        "rows": 47979,
+        "semantic_fingerprint": "7c6cb4aeb960ba72066a2fc0af67f0d048941bc180bdac3aed2aeeaf1a709813",
+        "semantic_fingerprint_excludes": [
+          "Data Warehouse Record Create Date",
+          "Data Warehouse Record Create Date Text"
+        ],
+        "sha256": "0a47827e0a46d16dea40bd9dd2a9a0354d853db3273c76d3df99c456f35e3b21",
+        "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+        "warehouse_date": "2026/12/26"
+      },
+      "components_mh": {
+        "bytes": 25952936,
+        "data_columns": 64,
+        "discipline": "Mental Health",
+        "last_modified": "Sat, 26 Dec 2026 12:10:28 GMT",
+        "retrieved_utc": "Sat, 26 Dec 2026 19:44:42 GMT",
+        "rows": 42689,
+        "semantic_fingerprint": "aae0d172d09f9966402d51e55d6dae658416a54daebd8da9e8710aa74acb5fd5",
+        "semantic_fingerprint_excludes": [
+          "Data Warehouse Record Create Date",
+          "Data Warehouse Record Create Date Text"
+        ],
+        "sha256": "6c5ada5901b73e5c056484a3f57f8d87a4cac35896cf9b36c010903b200bc1c5",
+        "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+        "warehouse_date": "2026/12/26"
+      },
+      "components_pc": {
+        "bytes": 49480646,
+        "data_columns": 65,
+        "discipline": "Primary Care",
+        "last_modified": "Sat, 26 Dec 2026 12:10:42 GMT",
+        "retrieved_utc": "Sat, 26 Dec 2026 19:44:38 GMT",
+        "rows": 81289,
+        "semantic_fingerprint": "6c5af55dab96f86bb62970eed122f88af7f4c17313cbb2ceaef0dd051ce7ee08",
+        "semantic_fingerprint_excludes": [
+          "Data Warehouse Record Create Date",
+          "Data Warehouse Record Create Date Text"
+        ],
+        "sha256": "7f9abfc2765792f1c63bded906b5f926bde04977be518f5b33fc13183f0838e9",
+        "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+        "warehouse_date": "2026/12/26"
+      }
+    },
+    "frozen_utc": "2026-12-26T19:56:37Z",
+    "landing": "https://data.hrsa.gov/data/download",
+    "linkage_reference_census_acs5": {
+      "attach_url": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/census_acs5.duckdb",
+      "bytes": 256126976,
+      "dataset_id": "census-acs5",
+      "note": "pinned census-acs5 revision used for county_presence.in_acs_county_universe",
+      "revision": "51ada103fd8ea080c18f02868df1f1b33d3f9f7c",
+      "sha256": "1921b46165a774cdd642b03eec445819a350fcf52b4babaf0b1b989cfd31ade6"
+    },
+    "parser_contract": "each header line carries one TRAILING EMPTY column name beyond the data width; data rows carry exactly the data width (PC 65, DH 64, MH 64 fields); any other shape fails the build",
+    "raw_retained": "gzipped under sources/ in this repo (gzip -n, roundtrip-verified to the pinned sha256); HRSA regenerates the live files daily",
+    "semantic_comparison": "a change in the two warehouse load-date columns ALONE is not a data change; the semantic fingerprint is the sha256 of the sorted per-row digests over every other column; the raw file sha256 is preserved separately"
+  },
+  "verified": {
+    "data_revision": "b422b057a8ca8568470d83395fa7c8557fb38a6d",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "hrsa_hpsa.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "8f77486e5dcbb3a91683834110d3614fdb0da71b",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/hrsa-hpsa-database/resolve/8f77486e5dcbb3a91683834110d3614fdb0da71b/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/hrsa-hpsa-database/resolve/8f77486e5dcbb3a91683834110d3614fdb0da71b/README.md",
+      "hrsa_hpsa.duckdb": "https://huggingface.co/datasets/Nason/hrsa-hpsa-database/resolve/8f77486e5dcbb3a91683834110d3614fdb0da71b/hrsa_hpsa.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/hrsa-hpsa-database/resolve/8f77486e5dcbb3a91683834110d3614fdb0da71b/release-manifest.json"
+    },
+    "verified_at": "2026-12-27T05:13:25Z"
+  }
+}
