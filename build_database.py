@@ -62,6 +62,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import duckdb
+import pyarrow as pa
 from datapond_build import (Checker, build_columns_table, connect,
                             ensure_metadata, export_dictionary)
 from datapond_build.publish import detect_build_provenance
@@ -232,9 +233,11 @@ def cell_digest(fields: list[str]) -> str:
 
 
 def insert_columnwise(con: duckdb.DuckDBPyConnection, table: str, batch: list[list]) -> None:
-    """Bulk-insert equal-width rows as one list parameter per column."""
-    cols = [list(c) for c in zip(*batch, strict=True)]
-    con.execute(f"INSERT INTO {q(table)} SELECT {', '.join(['unnest(?)'] * len(cols))}", cols)
+    """Bulk-insert equal-width rows through an Arrow table (one array per column)."""
+    arrow = pa.table({f"c{i}": list(c) for i, c in enumerate(zip(*batch, strict=True))})
+    con.register("batch_arrow", arrow)
+    con.execute(f"INSERT INTO {q(table)} SELECT * FROM batch_arrow")
+    con.unregister("batch_arrow")
 
 
 def load_component_table(con: duckdb.DuckDBPyConnection, spec: dict, downloads: Path,
