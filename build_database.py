@@ -231,6 +231,12 @@ def cell_digest(fields: list[str]) -> str:
     return hashlib.sha256("\x1f".join(fields).encode("utf-8")).hexdigest()
 
 
+def insert_columnwise(con: duckdb.DuckDBPyConnection, table: str, batch: list[list]) -> None:
+    """Bulk-insert equal-width rows as one list parameter per column."""
+    cols = [list(c) for c in zip(*batch, strict=True)]
+    con.execute(f"INSERT INTO {q(table)} SELECT {', '.join(['unnest(?)'] * len(cols))}", cols)
+
+
 def load_component_table(con: duckdb.DuckDBPyConnection, spec: dict, downloads: Path,
                          ck: Checker) -> dict:
     """Strict-parse one extract into its exact-copy table; return per-file facts."""
@@ -262,16 +268,21 @@ def load_component_table(con: duckdb.DuckDBPyConnection, spec: dict, downloads: 
         sem_keys.append(semantic_row_key(hdr, row))
         batch.append(row + [discipline, spec["file"], n])
         if len(batch) >= 20000:
-            con.executemany(
-                f"INSERT INTO {q(table)} VALUES ({', '.join(['?'] * (len(header) + 3))})", batch)
+            insert_columnwise(con, table, batch)
             batch = []
     if batch:
-        con.executemany(
-            f"INSERT INTO {q(table)} VALUES ({', '.join(['?'] * (len(header) + 3))})", batch)
+        insert_columnwise(con, table, batch)
 
     ck.check(f"{spec['key']}: header matches plan", header == spec["header"])
     ck.check(f"{spec['key']}: python row count", rows_py == spec["rows"],
              f"{rows_py:,} vs frozen {spec['rows']:,}")
+
+    # Written-value round trip: the stored rows carry exactly the parsed cells, in order.
+    stored = con.execute(f"SELECT {', '.join(q(c) for c in header)} FROM {q(table)} ORDER BY source_row")
+    stored_digests = []
+    while chunk := stored.fetchmany(20000):
+        stored_digests.extend(cell_digest(["\0NULL" if v is None else v for v in r]) for r in chunk)
+    ck.check(f"{spec['key']}: stored rows equal parsed rows", stored_digests == py_digests)
 
     # Independent DuckDB reader: explicit schema, no auto-detection, strict.
     columns_arg = "{" + ", ".join(f"'{c.replace(chr(39), chr(39)*2)}': 'VARCHAR'"
