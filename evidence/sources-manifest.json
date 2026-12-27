@@ -1,0 +1,74 @@
+{
+ "landing": "https://data.hrsa.gov/data/download",
+ "designation_manual": "https://programportal.hrsa.gov/docs/pco/Manual-for-Policies-and-Procedures.pdf",
+ "frozen_utc": "2026-12-26T19:56:37Z",
+ "parser_contract": "each header line carries one TRAILING EMPTY column name beyond the data width; data rows carry exactly the data width (PC 65, DH 64, MH 64 fields); any other shape fails the build",
+ "semantic_comparison": "a change in the two warehouse load-date columns ALONE is not a data change; the semantic fingerprint is the sha256 of the sorted per-row digests over every other column; the raw file sha256 is preserved separately",
+ "files": {
+  "components_pc": {
+   "discipline": "Primary Care",
+   "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_PC.csv",
+   "bytes": 49480646,
+   "sha256": "7f9abfc2765792f1c63bded906b5f926bde04977be518f5b33fc13183f0838e9",
+   "last_modified": "Sat, 26 Dec 2026 12:10:42 GMT",
+   "retrieved_utc": "Sat, 26 Dec 2026 19:44:38 GMT",
+   "rows": 81289,
+   "data_columns": 65,
+   "warehouse_date": "2026/12/26",
+   "semantic_fingerprint": "6c5af55dab96f86bb62970eed122f88af7f4c17313cbb2ceaef0dd051ce7ee08",
+   "semantic_fingerprint_excludes": [
+    "Data Warehouse Record Create Date",
+    "Data Warehouse Record Create Date Text"
+   ]
+  },
+  "components_dh": {
+   "discipline": "Dental Health",
+   "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+   "bytes": 29204178,
+   "sha256": "0a47827e0a46d16dea40bd9dd2a9a0354d853db3273c76d3df99c456f35e3b21",
+   "last_modified": "Sat, 26 Dec 2026 12:09:47 GMT",
+   "retrieved_utc": "Sat, 26 Dec 2026 19:44:40 GMT",
+   "rows": 47979,
+   "data_columns": 64,
+   "warehouse_date": "2026/12/26",
+   "semantic_fingerprint": "7c6cb4aeb960ba72066a2fc0af67f0d048941bc180bdac3aed2aeeaf1a709813",
+   "semantic_fingerprint_excludes": [
+    "Data Warehouse Record Create Date",
+    "Data Warehouse Record Create Date Text"
+   ]
+  },
+  "components_mh": {
+   "discipline": "Mental Health",
+   "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_MH.csv",
+   "bytes": 25952936,
+   "sha256": "6c5ada5901b73e5c056484a3f57f8d87a4cac35896cf9b36c010903b200bc1c5",
+   "last_modified": "Sat, 26 Dec 2026 12:10:28 GMT",
+   "retrieved_utc": "Sat, 26 Dec 2026 19:44:42 GMT",
+   "rows": 42689,
+   "data_columns": 64,
+   "warehouse_date": "2026/12/26",
+   "semantic_fingerprint": "aae0d172d09f9966402d51e55d6dae658416a54daebd8da9e8710aa74acb5fd5",
+   "semantic_fingerprint_excludes": [
+    "Data Warehouse Record Create Date",
+    "Data Warehouse Record Create Date Text"
+   ]
+  }
+ },
+ "dictionary": {
+  "file": "HPSA_DATAMART_METADATA.XLSX",
+  "url": "https://data.hrsa.gov/DataDownload/DD_Files/HPSA_DATAMART_METADATA.XLSX",
+  "bytes": 27297,
+  "sha256": "12f61d8bd4a0c332276c5c35eebfda608f1ada25126b716a3155382249972391",
+  "last_modified": "Sat, 26 Dec 2026 12:13:39 GMT",
+  "retrieved_utc": "Sat, 26 Dec 2026 19:44:44 GMT"
+ },
+ "linkage_reference_census_acs5": {
+  "dataset_id": "census-acs5",
+  "attach_url": "https://huggingface.co/datasets/Nason/census-acs5-database/resolve/51ada103fd8ea080c18f02868df1f1b33d3f9f7c/census_acs5.duckdb",
+  "revision": "51ada103fd8ea080c18f02868df1f1b33d3f9f7c",
+  "sha256": "1921b46165a774cdd642b03eec445819a350fcf52b4babaf0b1b989cfd31ade6",
+  "bytes": 256126976,
+  "note": "pinned census-acs5 revision used for county_presence.in_acs_county_universe"
+ },
+ "raw_retained": "gzipped under sources/ in this repo (gzip -n, roundtrip-verified to the pinned sha256); HRSA regenerates the live files daily"
+}

@@ -1,0 +1,72 @@
+repo: Nason/hrsa-hpsa-database
+file: hrsa_hpsa.duckdb
+pretty_name: HRSA Health Professional Shortage Areas - Primary Care, Dental Health & Mental Health (dated snapshot)
+license: other
+license_name: us-government-works
+license_link: https://www.usa.gov/government-works
+tags: [hrsa, hpsa, health-workforce, shortage-area, primary-care, dental, mental-health, county, fips, fqhc, rural-health, healthcare, public-data, duckdb]
+size_category: 100K<n<1M
+alias: db
+intro: |
+  One dated snapshot of HRSA's three **Health Professional Shortage Area
+  (HPSA)** detail extracts - primary care, dental health and mental health -
+  from the official [HRSA data downloads](https://data.hrsa.gov/data/download),
+  kept at three documented grains:
+
+  * `components_pc` / `components_dh` / `components_mh` - exact VARCHAR
+    copies of every source row under the source column names (65/64/64
+    columns; primary care adds `PC MCTA Score`), plus `discipline`,
+    `source_file` and `source_row` (the 1-based data-row number - HRSA
+    publishes no unique component key, so the source row is the component
+    key for THIS snapshot only). One row per designation-component
+    observation; all statuses kept (Designated / Proposed For Withdrawal /
+    Withdrawn). The `components` view UNIONs the three BY NAME.
+  * `designation` - one row per discipline x HPSA ID x distinct
+    designation-level attribute tuple, with a derived
+    `designation_category` (**geographic / population / facility**, kept
+    distinct per the [HRSA Manual for Policies and Procedures](https://programportal.hrsa.gov/docs/pco/Manual-for-Policies-and-Procedures.pdf)).
+    Attribute invariance across each ID's component rows was checked first:
+    exactly two withdrawn IDs (PC `12099920F8`, DH `620153`) carry two
+    conflicting attribute tuples (flagged `attribute_conflict`, detailed in
+    `attribute_conflicts`); every other (discipline, HPSA ID) has exactly
+    one row. Native fields retained verbatim: status, designation and
+    update dates, score, shortage FTE, designation population and
+    population type, rurality, geography.
+  * `county_presence` - one row per discipline x 5-digit county code over
+    **Designated** rows only: component and HPSA-ID counts by designation
+    category, `any_covered_component`, a verified `full_county_single_geo`
+    flag (a Designated geographic single-county `SCTY` component covers the
+    whole county), `in_multi_county_geo` (the county belongs to a
+    geographic HPSA spanning several counties - never count that
+    designation's population once per county), and
+    `in_acs_county_universe` (membership in the pinned live `census-acs5`
+    county universe; the island areas AS, FM, GU, MH, MP, PW and VI have no
+    ACS 5-year county rows and do not match; Connecticut's designated
+    components use the 2022 planning-region codes and do match).
+
+  Reference tables: `designation_types` (full type taxonomy with
+  per-discipline row counts), `source_dictionary` (HRSA's HPSA Data Mart
+  metadata workbook, verbatim) and `sources` (per-file pins: URL, SHA-256,
+  bytes, Last-Modified, retrieval instant, warehouse date, and a **semantic
+  fingerprint** that excludes only the two warehouse load-date columns -
+  HRSA regenerates these files DAILY, so a warehouse-date change alone is
+  not a data change; the raw file hash is kept separately).
+
+  **What this snapshot can and cannot say.** A designation can span many
+  component places; county presence means SOME component of a current
+  designation touches the county - never that every county resident is
+  covered (population HPSAs cover defined groups, facility HPSAs cover one
+  facility). A current snapshot cannot establish historical shortage
+  status: withdrawn rows carry their withdrawal dates, but past snapshots
+  are not reconstructable from this file. Facility rows carry street
+  addresses and coordinates as published by HRSA; they are facility
+  attributes and are not used in any published example.
+quick_start_sql: |
+  -- Counties with any current (Designated) primary-care shortage component
+  SELECT county_geoid, county_name, state_abbr,
+         n_geographic_ids, n_population_ids, n_facility_ids,
+         full_county_single_geo, in_multi_county_geo
+  FROM db.county_presence
+  WHERE discipline = 'primary care'
+  ORDER BY n_designated_ids DESC
+  LIMIT 10;

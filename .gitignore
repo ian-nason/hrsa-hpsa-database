@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.duckdb
+*.duckdb.wal
+downloads/
+work/
+.pytest_cache/
+evidence/build-receipt.json
+evidence/release-manifest.json
+evidence/sources-verification.json
